@@ -1,0 +1,234 @@
+[
+    {
+        "id": "8ba37a38d1bf04a1",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e76f3a3ccc3d3bdf",
+        "type": "inject",
+        "z": "8ba37a38d1bf04a1",
+        "name": "triggier",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "gr_1/temp",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "d46de92f65cdc749"
+            ]
+        ]
+    },
+    {
+        "id": "d46de92f65cdc749",
+        "type": "function",
+        "z": "8ba37a38d1bf04a1",
+        "name": "SQL spørring",
+        "func": "\nvar out = `SELECT * FROM Sensor_Data ORDER BY id DESC LIMIT  1; `;\nmsg.topic = out;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 340,
+        "wires": [
+            [
+                "eae73e4f47b972e4"
+            ]
+        ]
+    },
+    {
+        "id": "eae73e4f47b972e4",
+        "type": "mysql",
+        "z": "8ba37a38d1bf04a1",
+        "mydb": "a1bfdcab4c89715d",
+        "name": "",
+        "x": 540,
+        "y": 340,
+        "wires": [
+            [
+                "d752e83cc7f529f3",
+                "e63b903fb1ad972a",
+                "585c8ad613fcdecd"
+            ]
+        ]
+    },
+    {
+        "id": "d752e83cc7f529f3",
+        "type": "function",
+        "z": "8ba37a38d1bf04a1",
+        "name": "filter ut verdi",
+        "func": "\nmsg.payload = msg.payload[0].verdi;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 340,
+        "wires": [
+            [
+                "79db3e311eb138b9",
+                "5e44324a6f208c7b"
+            ]
+        ]
+    },
+    {
+        "id": "79db3e311eb138b9",
+        "type": "mqtt out",
+        "z": "8ba37a38d1bf04a1",
+        "name": "",
+        "topic": "gruppe4/speedinn",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "4eb0321a46ea0ed9",
+        "x": 1210,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "e63b903fb1ad972a",
+        "type": "debug",
+        "z": "8ba37a38d1bf04a1",
+        "name": "ut fra DB",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 980,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "5e44324a6f208c7b",
+        "type": "debug",
+        "z": "8ba37a38d1bf04a1",
+        "name": "filtrert verdi fra DB",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "585c8ad613fcdecd",
+        "type": "function",
+        "z": "8ba37a38d1bf04a1",
+        "name": "filter ut verdi",
+        "func": "\nmsg.payload = msg.payload[0].verdi;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 540,
+        "wires": [
+            [
+                "8897948e83fcb6b5"
+            ]
+        ]
+    },
+    {
+        "id": "8897948e83fcb6b5",
+        "type": "debug",
+        "z": "8ba37a38d1bf04a1",
+        "name": "filtrert verdi fra DB",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1030,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "a1bfdcab4c89715d",
+        "type": "MySQLdatabase",
+        "name": "gruppe4 2INF",
+        "host": "172.16.1.179",
+        "port": "3306",
+        "db": "mydb",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "4eb0321a46ea0ed9",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "172.16.4.112",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "7dbca4d91e9d1bb9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-mysql": "3.0.0"
+        }
+    }
+]
